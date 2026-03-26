@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Broker Resource Center — TrustLayer</title>
+
+  <!-- LinkedIn / Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Broker Resource Center — TrustLayer" />
+  <meta property="og:description" content="Articles, case studies, and partner resources for insurance brokers who want to add real value on COI tracking and vendor compliance." />
+  <meta property="og:image"       content="https://www.trustlayer.io/hubfs/trustlayer-og.png" />
+  <meta property="og:url"         content="https://trustlayer-broker.netlify.app" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="description"        content="Articles, case studies, and partner resources for insurance brokers who want to add real value on COI tracking and vendor compliance." />
+
+  <!-- Fonts (matching TrustLayer brand) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --dark:    #051424;
+      --blue:    #1C66DC;
+      --teal:    #41E6B2;
+      --gray-50: #f9fafb;
+      --gray-100:#f3f4f6;
+      --gray-200:#e5e7eb;
+      --gray-400:#9ca3af;
+      --gray-600:#6b7280;
+      --gray-900:#111827;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Rubik", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ffffff;
+      color: var(--dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 48px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo svg { display: block; height: 28px; width: auto; }
+    .nav-cta {
+      background: var(--blue);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: #1554bf; transform: translateY(-1px); }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--dark);
+      padding: 80px 48px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* subtle teal glow in background */
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(65,230,178,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(65,230,178,0.12);
+      border: 1px solid rgba(65,230,178,0.3);
+      border-radius: 100px;
+      padding: 5px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--teal);
+      letter-spacing: 0.5px;
+      margin-bottom: 28px;
+    }
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--teal);
+      border-radius: 50%;
+    }
+    .hero h1 {
+      font-family: "DM Serif Text", serif;
+      font-size: 52px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      max-width: 680px;
+      margin: 0 auto 20px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+    .hero p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.6);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: #1554bf; transform: translateY(-1px); }
+    .btn-ghost {
+      color: rgba(255,255,255,0.65);
+      font-size: 15px;
+      font-weight: 400;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: #fff; }
+
+    /* ── Stat strip ── */
+    .stats {
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 20px 48px;
+      display: flex;
+      justify-content: center;
+      gap: 56px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: "DM Serif Text", serif;
+      font-size: 22px;
+      color: var(--dark);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--gray-600);
+      margin-top: 2px;
+    }
+
+    /* ── Main ── */
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 48px 80px;
+    }
+
+    /* ── Section header ── */
+    .section-header {
+      margin-bottom: 28px;
+    }
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .section-eyebrow::before {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--teal);
+      border-radius: 2px;
+    }
+    .section-header h2 {
+      font-family: "DM Serif Text", serif;
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .section-header p {
+      font-size: 15.5px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    /* ── Featured card ── */
+    .featured {
+      background: var(--dark);
+      border-radius: 16px;
+      padding: 40px 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .featured::after {
+      content: "";
+      position: absolute;
+      bottom: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(65,230,178,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .featured-tag {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--dark);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .featured-content h2 {
+      font-family: "DM Serif Text", serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      max-width: 500px;
+    }
+    .featured-content p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+    .featured-action { flex-shrink: 0; }
+    .btn-teal {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--dark);
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .btn-teal:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--gray-200);
+      margin: 56px 0;
+    }
+
+    /* ── Article grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 540px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    }
+    .card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 4px 20px rgba(28,102,220,0.1);
+      transform: translateY(-2px);
+    }
+    .card-type {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .card h3 {
+      font-family: "DM Serif Text", serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.35;
+      flex: 1;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+    .card-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .card-link::after { content: " →"; }
+
+    /* ── Partners ── */
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+    @media (max-width: 700px) { .partners-grid { grid-template-columns: 1fr 1fr; } }
+
+    .partner-card {
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 22px;
+      text-decoration: none;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+      background: #fff;
+    }
+    .partner-card:hover {
+      border-color: var(--teal);
+      box-shadow: 0 4px 16px rgba(65,230,178,0.12);
+      transform: translateY(-2px);
+    }
+    .partner-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--teal);
+      border-radius: 50%;
+      margin-bottom: 12px;
+    }
+    .partner-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .partner-desc {
+      font-size: 12.5px;
+      color: var(--gray-400);
+      line-height: 1.5;
+    }
+
+    /* ── CTA banner ── */
+    .cta-banner {
+      background: var(--dark);
+      border-radius: 16px;
+      padding: 52px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: "";
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(28,102,220,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-banner h2 {
+      font-family: "DM Serif Text", serif;
+      font-size: 38px;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .cta-banner p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 32px;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      border-top: 1px solid var(--gray-200);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-left svg { height: 20px; width: auto; opacity: 0.7; }
+    .footer-copy {
+      font-size: 13px;
+      color: var(--gray-400);
+    }
+    .footer-right {
+      display: flex;
+      gap: 22px;
+    }
+    .footer-right a {
+      font-size: 13px;
+      color: var(--gray-400);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-right a:hover { color: var(--dark); }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+  <a href="https://www.trustlayer.io" class="nav-logo" target="_blank">
+    <svg width="164" height="32" viewBox="0 0 164 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M162.633 12.8333C160.987 12.751 159.507 13.6559 158.766 15.0544V13.1624H156.627V25.9953H158.849V19.9901C158.849 17.1109 159.753 15.1366 162.633 15.1366C163.044 15.1366 163.455 15.2189 163.949 15.3012V12.9978C163.455 12.9156 163.044 12.8333 162.633 12.8333Z" fill="#051424"/>
+      <path d="M148.237 12.834C144.37 12.834 141.902 15.8777 141.902 19.6618C141.902 23.6926 144.535 26.2427 148.401 26.2427C150.375 26.2427 152.267 25.4201 153.501 23.9394L152.35 22.2119C151.362 23.4458 149.882 24.1862 148.237 24.1862C146.098 24.1862 144.123 22.7877 144.041 20.2376H154.324V19.5795C154.324 15.7954 152.267 12.834 148.237 12.834ZM144.206 18.5101C144.535 16.3713 145.851 14.9728 148.237 14.9728C150.54 14.9728 151.774 16.3713 151.938 18.5101H144.206Z" fill="#051424"/>
+      <path d="M139.681 13.1621L135.733 21.7174L131.619 13.1621H128.905L134.499 24.2675L131.373 31.0953H133.758L141.984 13.1621H139.681Z" fill="#051424"/>
+      <path d="M123.064 12.834C119.938 12.834 118.375 14.1502 117.882 16.0422L119.856 17.1116C120.103 15.5486 121.419 14.8083 123.147 14.8083C125.039 14.8083 125.943 15.6309 125.943 16.9471V17.2761C125.943 17.6875 125.697 17.9342 125.121 17.9342L121.501 18.2633C119.116 18.5101 117.388 19.8263 117.388 22.2119C117.388 24.5152 118.951 26.1605 121.748 26.1605C123.558 26.1605 125.039 25.4201 125.943 24.1039V25.9137H128.165V17.6875C128.165 14.6438 126.602 12.834 123.064 12.834ZM126.026 20.8134C126.026 22.4587 124.627 24.1862 122.159 24.1862C120.596 24.1862 119.774 23.4458 119.774 22.2941C119.774 21.307 120.432 20.5666 121.83 20.4021L126.026 19.9085V20.8134Z" fill="#051424"/>
+      <path d="M107.352 8.0625H104.967V25.9957H116.237V23.6923H107.27L107.352 8.0625Z" fill="#051424"/>
+      <path d="M98.8791 22.5399V15.1363H102.416V13.162H98.8791V9.70703H96.658V13.162H94.1079V15.0541H96.658V22.3754C96.658 25.0901 97.892 26.0772 100.195 26.0772C100.936 26.0772 101.676 25.9949 102.416 25.7482V23.8561C101.758 24.0207 101.018 24.1029 100.36 24.1029C99.2904 24.1029 98.8791 23.5271 98.8791 22.5399Z" fill="#051424"/>
+      <path d="M87.6095 14.8905C89.337 14.8905 90.4064 15.7132 90.9 16.7826L92.7097 15.6309C91.7226 13.9034 90.1596 12.834 87.6095 12.834C84.648 12.834 82.8383 14.397 82.8383 16.618C82.8383 19.415 85.5529 20.0731 87.6917 20.4844C89.4192 20.8134 90.4887 21.1425 90.4887 22.3764C90.4887 23.6103 89.5015 24.1039 87.8563 24.1039C86.2933 24.1039 84.7303 23.6103 83.9899 21.9651L82.1802 23.1168C83.1673 25.2556 85.4707 26.0782 87.8563 26.0782C90.6532 26.0782 92.792 24.8443 92.792 22.1296C92.792 19.1682 90.3241 18.7569 88.1853 18.2633C86.4578 17.852 85.1416 17.5229 85.1416 16.3713C85.0594 15.4664 86.211 14.8905 87.6095 14.8905Z" fill="#051424"/>
+      <path d="M78.396 19.1673C78.396 21.8819 77.6557 24.2675 74.7765 24.2675C72.4732 24.2675 71.8151 22.7868 71.8151 20.8125V13.1621H69.5117V20.7302C69.5117 23.9385 70.7457 26.2418 74.2829 26.2418C76.175 26.2418 77.4089 25.5014 78.396 24.103V25.9128H80.5349V13.1621H78.3138V19.1673H78.396Z" fill="#051424"/>
+      <path d="M62.0255 15.0551V13.163H59.8867V25.9959H62.1078V19.9908C62.1078 17.1116 63.0127 15.1373 65.8919 15.1373C66.3032 15.1373 66.7145 15.2196 67.208 15.3019V12.9985C66.7967 12.9162 66.3854 12.834 65.9741 12.834C64.3289 12.834 62.7659 13.6566 62.0255 15.0551Z" fill="#051424"/>
+      <path d="M60.9563 8.0625H44.5039V10.3658H51.4962V25.9957H53.8818V10.3658H60.9563V8.0625Z" fill="#051424"/>
+      <path d="M35.7016 7.97943H26.6527C25.5833 7.97943 24.6784 8.88432 24.6784 9.95373V27.3933L22.7864 25.9949V14.1491C22.7864 13.2442 22.3751 12.4216 21.6347 11.8458L13.8198 5.75835V1.39846C13.8198 0.658098 14.4779 0 15.2183 0H25.3365L35.7016 7.97943Z" fill="#1C66DC"/>
+      <path d="M22.0463 13.9028C22.0463 13.9028 22.0463 13.9851 22.0463 13.9028C21.964 13.4092 20.9769 13.1625 20.4833 13.1625H11.0231L0 4.68945H10.5296C10.8586 4.68945 11.1054 4.77171 11.3522 4.93624L21.2236 12.5044C21.3059 12.5866 21.3059 12.5866 21.3882 12.6689C21.7172 12.9979 21.964 13.4092 22.0463 13.9028Z" fill="#41E6B2"/>
+      <path d="M22.0461 14.0664V31.9996L11.0229 23.6088V14.0664H22.0461Z" fill="#41E6B2"/>
+    </svg>
+  </a>
+  <a href="https://calendly.com/jacob-trustlayer/30min" target="_blank" class="nav-cta">Book time with Jake →</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge">
+    <div class="hero-badge-dot"></div>
+    Broker Resource Center
+  </div>
+  <h1>Everything you need to talk TrustLayer with <em>your clients</em></h1>
+  <p>Articles, case studies, and partnership resources — built for brokers who want to add real value on compliance tracking.</p>
+  <div class="hero-actions">
+    <a href="https://calendly.com/jacob-trustlayer/30min" target="_blank" class="btn-primary">Schedule a 30-min partner call</a>
+    <a href="https://www.trustlayer.io" target="_blank" class="btn-ghost">Learn more about TrustLayer →</a>
+  </div>
+</section>
+
+<!-- Stat strip -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">80,000+</div>
+    <div class="stat-label">Risk professionals on platform</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">20+</div>
+    <div class="stat-label">Top 100 broker partners</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">$1B+</div>
+    <div class="stat-label">Distribution represented</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Automated COI verification</div>
+  </div>
+</div>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- Featured -->
+  <div class="section-header">
+    <div class="section-eyebrow">Start Here</div>
+    <h2>The core value prop for brokers</h2>
+    <p>Good for sharing with your team or kicking off a new client conversation.</p>
+  </div>
+
+  <div class="featured">
+    <div class="featured-content">
+      <span class="featured-tag">Must Read</span>
+      <h2>7 Ways TrustLayer Adds Value to Your Brokers</h2>
+      <p>From eliminating COI back-and-forth to uncovering new business opportunities in your clients' vendor networks — the best single resource on why top brokers partner with TrustLayer.</p>
+    </div>
+    <div class="featured-action">
+      <a href="https://www.trustlayer.io/resources/7-ways-trustlayer-adds-value-to-your-brokers" target="_blank" class="btn-teal">Read the article</a>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Articles grid -->
+  <div class="section-header">
+    <div class="section-eyebrow">Articles & Guides</div>
+    <h2>Helpful reads for broker conversations</h2>
+    <p>Share with clients or use them to prep for renewal conversations.</p>
+  </div>
+
+  <div class="grid">
+
+    <a href="https://www.trustlayer.io/resources/do-your-insureds-verify-cois-do-you-know-how" target="_blank" class="card">
+      <div class="card-type">Guide</div>
+      <h3>Do Your Insureds Verify COIs? Do You Know How?</h3>
+      <p>Most brokers hope their insureds verify certificates — but few have a process that guarantees it. Here's what that gap costs.</p>
+      <span class="card-link">Read article</span>
+    </a>
+
+    <a href="https://www.trustlayer.io/resources/resources-audit-proof-your-agency-nipr-licensing" target="_blank" class="card">
+      <div class="card-type">Guide</div>
+      <h3>Audit-Proof Your Agency: Real-Time NIPR Licensing</h3>
+      <p>How TrustLayer's NIPR integration lets agencies verify producer licenses across all 50 states and stay audit-ready.</p>
+      <span class="card-link">Read article</span>
+    </a>
+
+    <a href="https://www.trustlayer.io/resources/innovation-efficiency-the-future-of-the-agent-channel-with-jack-ramsey" target="_blank" class="card">
+      <div class="card-type">Podcast</div>
+      <h3>The Future of the Agent Channel with Jack Ramsey</h3>
+      <p>NEXT Insurance's VP on how automation frees agents from admin work — and why the revenue impact is significant.</p>
+      <span class="card-link">Listen now</span>
+    </a>
+
+    <a href="https://www.trustlayer.io/resources/trustlayer-industrys-first-digital-proof-of-coverage-pilot-national-brokerages-solution-providers-press-release" target="_blank" class="card">
+      <div class="card-type">Press Release</div>
+      <h3>Industry's First Digital Proof of Coverage Pilot with National Brokerages</h3>
+      <p>Six major national brokerages representing over $1B in distribution joined TrustLayer's digital proof of coverage pilot.</p>
+      <span class="card-link">Read release</span>
+    </a>
+
+    <a href="https://www.trustlayer.io/resources/tarmika-trustlayer" target="_blank" class="card">
+      <div class="card-type">Integration</div>
+      <h3>TrustLayer + Tarmika: Quoting Meets Compliance</h3>
+      <p>How brokers can identify coverage gaps and get quotes without switching between platforms.</p>
+      <span class="card-link">Read article</span>
+    </a>
+
+    <a href="https://www.trustlayer.io/resources/brokertech-ventures-insurtech-accelerator-2020-trustlayer" target="_blank" class="card">
+      <div class="card-type">Accelerator</div>
+      <h3>BrokerTech Ventures Selected TrustLayer</h3>
+      <p>Selected for the BrokerTech Ventures insurtech accelerator — backed by broker-owners representing $1B+ in distribution.</p>
+      <span class="card-link">Read announcement</span>
+    </a>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- Broker Partnerships -->
+  <div class="section-header">
+    <div class="section-eyebrow">Broker Partnerships</div>
+    <h2>See how other brokers are doing it</h2>
+    <p>Real partnerships, real implementations — useful context for client conversations.</p>
+  </div>
+
+  <div class="partners-grid">
+    <a href="https://www.trustlayer.io/resources/trustlayer-and-heffernan-insurance-brokers" target="_blank" class="partner-card">
+      <div class="partner-dot"></div>
+      <div class="partner-name">Heffernan Insurance Brokers</div>
+      <div class="partner-desc">AI-powered COI automation for clients</div>
+    </a>
+    <a href="https://www.trustlayer.io/resources/assurex-global-partners-with-trustlayer-to-provide-the-leading-collaborative-risk-management-platform-to-their-partners" target="_blank" class="partner-card">
+      <div class="partner-dot"></div>
+      <div class="partner-name">Assurex Global</div>
+      <div class="partner-desc">Vendor risk mgmt for independent broker network</div>
+    </a>
+    <a href="https://www.trustlayer.io/resources/conner-strong-buckelew-introduces-coi-comply-powered-by-trustlayer-to-provide-clients-a-leading-collaborative-risk-management-platform" target="_blank" class="partner-card">
+      <div class="partner-dot"></div>
+      <div class="partner-name">Conner Strong & Buckelew</div>
+      <div class="partner-desc">Launched COI Comply, powered by TrustLayer</div>
+    </a>
+    <a href="https://www.trustlayer.io/resources/graham-company-partners-with-trustlayer-to-offer-clients-its-innovative-solution-for-vendor-compliance" target="_blank" class="partner-card">
+      <div class="partner-dot"></div>
+      <div class="partner-name">Graham Company</div>
+      <div class="partner-desc">Top-100 broker — automated vendor compliance</div>
+    </a>
+  </div>
+
+  <!-- CTA Banner -->
+  <div class="cta-banner">
+    <h2>Want to bring this to your clients?</h2>
+    <p>Let's set up a 30-minute partner call to walk through how TrustLayer fits your book.</p>
+    <a href="https://calendly.com/jacob-trustlayer/30min" target="_blank" class="btn-teal">Book time with Jake →</a>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-left">
+    <svg width="164" height="32" viewBox="0 0 164 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M162.633 12.8333C160.987 12.751 159.507 13.6559 158.766 15.0544V13.1624H156.627V25.9953H158.849V19.9901C158.849 17.1109 159.753 15.1366 162.633 15.1366C163.044 15.1366 163.455 15.2189 163.949 15.3012V12.9978C163.455 12.9156 163.044 12.8333 162.633 12.8333Z" fill="#9ca3af"/>
+      <path d="M148.237 12.834C144.37 12.834 141.902 15.8777 141.902 19.6618C141.902 23.6926 144.535 26.2427 148.401 26.2427C150.375 26.2427 152.267 25.4201 153.501 23.9394L152.35 22.2119C151.362 23.4458 149.882 24.1862 148.237 24.1862C146.098 24.1862 144.123 22.7877 144.041 20.2376H154.324V19.5795C154.324 15.7954 152.267 12.834 148.237 12.834ZM144.206 18.5101C144.535 16.3713 145.851 14.9728 148.237 14.9728C150.54 14.9728 151.774 16.3713 151.938 18.5101H144.206Z" fill="#9ca3af"/>
+      <path d="M139.681 13.1621L135.733 21.7174L131.619 13.1621H128.905L134.499 24.2675L131.373 31.0953H133.758L141.984 13.1621H139.681Z" fill="#9ca3af"/>
+      <path d="M123.064 12.834C119.938 12.834 118.375 14.1502 117.882 16.0422L119.856 17.1116C120.103 15.5486 121.419 14.8083 123.147 14.8083C125.039 14.8083 125.943 15.6309 125.943 16.9471V17.2761C125.943 17.6875 125.697 17.9342 125.121 17.9342L121.501 18.2633C119.116 18.5101 117.388 19.8263 117.388 22.2119C117.388 24.5152 118.951 26.1605 121.748 26.1605C123.558 26.1605 125.039 25.4201 125.943 24.1039V25.9137H128.165V17.6875C128.165 14.6438 126.602 12.834 123.064 12.834ZM126.026 20.8134C126.026 22.4587 124.627 24.1862 122.159 24.1862C120.596 24.1862 119.774 23.4458 119.774 22.2941C119.774 21.307 120.432 20.5666 121.83 20.4021L126.026 19.9085V20.8134Z" fill="#9ca3af"/>
+      <path d="M107.352 8.0625H104.967V25.9957H116.237V23.6923H107.27L107.352 8.0625Z" fill="#9ca3af"/>
+      <path d="M98.8791 22.5399V15.1363H102.416V13.162H98.8791V9.70703H96.658V13.162H94.1079V15.0541H96.658V22.3754C96.658 25.0901 97.892 26.0772 100.195 26.0772C100.936 26.0772 101.676 25.9949 102.416 25.7482V23.8561C101.758 24.0207 101.018 24.1029 100.36 24.1029C99.2904 24.1029 98.8791 23.5271 98.8791 22.5399Z" fill="#9ca3af"/>
+      <path d="M87.6095 14.8905C89.337 14.8905 90.4064 15.7132 90.9 16.7826L92.7097 15.6309C91.7226 13.9034 90.1596 12.834 87.6095 12.834C84.648 12.834 82.8383 14.397 82.8383 16.618C82.8383 19.415 85.5529 20.0731 87.6917 20.4844C89.4192 20.8134 90.4887 21.1425 90.4887 22.3764C90.4887 23.6103 89.5015 24.1039 87.8563 24.1039C86.2933 24.1039 84.7303 23.6103 83.9899 21.9651L82.1802 23.1168C83.1673 25.2556 85.4707 26.0782 87.8563 26.0782C90.6532 26.0782 92.792 24.8443 92.792 22.1296C92.792 19.1682 90.3241 18.7569 88.1853 18.2633C86.4578 17.852 85.1416 17.5229 85.1416 16.3713C85.0594 15.4664 86.211 14.8905 87.6095 14.8905Z" fill="#9ca3af"/>
+      <path d="M78.396 19.1673C78.396 21.8819 77.6557 24.2675 74.7765 24.2675C72.4732 24.2675 71.8151 22.7868 71.8151 20.8125V13.1621H69.5117V20.7302C69.5117 23.9385 70.7457 26.2418 74.2829 26.2418C76.175 26.2418 77.4089 25.5014 78.396 24.103V25.9128H80.5349V13.1621H78.3138V19.1673H78.396Z" fill="#9ca3af"/>
+      <path d="M62.0255 15.0551V13.163H59.8867V25.9959H62.1078V19.9908C62.1078 17.1116 63.0127 15.1373 65.8919 15.1373C66.3032 15.1373 66.7145 15.2196 67.208 15.3019V12.9985C66.7967 12.9162 66.3854 12.834 65.9741 12.834C64.3289 12.834 62.7659 13.6566 62.0255 15.0551Z" fill="#9ca3af"/>
+      <path d="M60.9563 8.0625H44.5039V10.3658H51.4962V25.9957H53.8818V10.3658H60.9563V8.0625Z" fill="#9ca3af"/>
+      <path d="M35.7016 7.97943H26.6527C25.5833 7.97943 24.6784 8.88432 24.6784 9.95373V27.3933L22.7864 25.9949V14.1491C22.7864 13.2442 22.3751 12.4216 21.6347 11.8458L13.8198 5.75835V1.39846C13.8198 0.658098 14.4779 0 15.2183 0H25.3365L35.7016 7.97943Z" fill="#1C66DC"/>
+      <path d="M22.0463 13.9028C22.0463 13.9028 22.0463 13.9851 22.0463 13.9028C21.964 13.4092 20.9769 13.1625 20.4833 13.1625H11.0231L0 4.68945H10.5296C10.8586 4.68945 11.1054 4.77171 11.3522 4.93624L21.2236 12.5044C21.3059 12.5866 21.3059 12.5866 21.3882 12.6689C21.7172 12.9979 21.964 13.4092 22.0463 13.9028Z" fill="#41E6B2"/>
+      <path d="M22.0461 14.0664V31.9996L11.0229 23.6088V14.0664H22.0461Z" fill="#41E6B2"/>
+    </svg>
+    <span class="footer-copy">© 2026 TrustLayer · Broker Resource Center</span>
+  </div>
+  <div class="footer-right">
+    <a href="https://www.trustlayer.io" target="_blank">trustlayer.io</a>
+    <a href="mailto:jacob@trustlayer.io">jacob@trustlayer.io</a>
+    <a href="tel:8479425689">847-942-5689</a>
+  </div>
+</footer>
+
+</body>
+</html>
